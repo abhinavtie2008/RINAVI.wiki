@@ -4,6 +4,8 @@
 
 RINAVI is designed to evolve from a locally operated application into a remotely accessible citizen-services platform.
 
+**Phase A, the first controlled pilot, is local-only:** one operator-controlled machine, no internet-facing deployment and no remote participants. Nothing described below as a later stage is configured, built or tested.
+
 Its deployment strategy prioritises data protection, controlled access, operational reliability, and gradual infrastructure expansion. Each deployment stage has its own security and readiness requirements.
 
 ## Deployment Environments
@@ -41,7 +43,7 @@ The prepared configuration includes:
 - Production-mode application settings.
 - Single-use pilot invitations instead of development sign-in.
 - HTTPS-compatible authentication and secure session cookies.
-- Encrypted document storage.
+- Document-blob encryption (the configuration requires a storage key file).
 - PostgreSQL and Redis services.
 - Restricted service exposure and separated storage volumes.
 
@@ -53,14 +55,14 @@ The pilot configuration is not permission to expose RINAVI to the internet. Host
 
 RINAVI follows a gradual hosting strategy rather than moving directly to a publicly accessible platform.
 
-The planned progression is:
+The direction of travel, which is a plan and not a commitment, is:
 
-1. **Local operation:** Development, testing, and demonstrations remain on locally controlled infrastructure.
-2. **Supervised remote pilot:** A controlled hosting arrangement will support remote participants after the required approvals and readiness checks.
-3. **Always-on infrastructure:** An appropriately secured cloud-hosted environment is planned after the initial hosted stage has been evaluated.
+1. **Local operation:** Development, testing, demonstrations and the Phase A pilot remain on locally controlled infrastructure.
+2. **A possible supervised remote arrangement:** How remote participants might one day be supported has not been settled. An earlier planning direction (recorded in ADR-0004) considered a tunnel-based arrangement; it is not configured, built or tested and is not part of Phase A.
+3. **Always-on infrastructure:** An appropriately secured cloud-hosted environment may be considered after any earlier remote stage has been evaluated.
 4. **Platform expansion:** Paid infrastructure or managed services may be considered as RINAVI grows and its data-processing responsibilities evolve.
 
-Each stage requires its own infrastructure and compliance assessment before activation.
+Each stage requires its own infrastructure and compliance assessment, and legal and privacy sign-off, before activation.
 
 ## Infrastructure Components
 
@@ -112,9 +114,10 @@ Before a supervised pilot can begin, the required readiness conditions must be s
 These include:
 - Completion of the required legal and privacy review.
 - Verification of the production authentication configuration.
-- Deployment and verification of the approved hosting environment.
-- Validation of document encryption and key custody.
-- Successful account-wipe and backup/restore procedures on the pilot host.
+- Verification of the pilot environment on the machine that will actually run it (for Phase A, the operator's local machine).
+- A decision on whether document encryption is used for Phase A, and validation of encryption and key custody if it is.
+- Successful account-wipe and backup/restore procedures on that machine.
+- A run of the read-only restricted-values scanner against the pilot database, with any flagged result decided separately by the owner.
 - Confirmation of the participant-support and incident-handling arrangements.
 
 The pilot is intended to validate usability and trust using synthetic specimen documents. It is not a public launch or a real-document processing service.

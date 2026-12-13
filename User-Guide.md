@@ -159,6 +159,8 @@ The Applications section helps you prepare a working application draft using inf
 
 RINAVI can populate fields using confirmed profile values when the required profile-storage permission is active.
 
+If you later withdraw the profile-storage permission, RINAVI stops pre-filling from your profile, but values already in a draft are not erased; delete the draft if you want them removed.
+
 You can review and edit individual fields.
 
 Check every value carefully. Do not assume that extracted information is correct simply because it appears in the draft.
@@ -328,7 +330,7 @@ For additional information, refer to:
 - [System Architecture](https://github.com/abhinavtie2008/RINAVI/wiki/System-Architecture)
 - [Developer Guide](https://github.com/abhinavtie2008/RINAVI/wiki/Developer-Guide)
 - [Glossary](https://github.com/abhinavtie2008/RINAVI/wiki/Glossary)
-- [Frequently Asked Questions](https://github.com/abhinavtie2008/RINAVI/wiki/FAQ)
+- [Frequently Asked Questions](https://github.com/abhinavtie2008/RINAVI/wiki/Frequently-Asked-Questions-(FAQs))
 - [Project Roadmap](https://github.com/abhinavtie2008/RINAVI/wiki/Project-Roadmap)
 - [Security & Privacy](https://github.com/abhinavtie2008/RINAVI/wiki/Security-&-Privacy)
 - [Feature Status](https://github.com/abhinavtie2008/RINAVI/blob/main/docs/product/feature-status.md)

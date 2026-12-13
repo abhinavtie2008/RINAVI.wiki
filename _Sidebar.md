@@ -1,21 +1,22 @@
 ### RINAVI Portal
 
 - [Home](Home)
-- [Product Overview](Product-Overview)
 - [Product Modules](Product-Modules)
+- [Supported Services](Supported-Services)
+- [User Guide](User-Guide)
+- [Project Roadmap](Project-Roadmap)
+
+### Technical
+
 - [System Architecture](System-Architecture)
-
-### Future Ecosystem
-
-- [Intelligence Engine](RINAVI-Intelligence-Engine)
-- [Companion](RINAVI-Companion)
-- [Resolve](RINAVI-Resolve)
-- [Professional](RINAVI-Professional)
-- [ReadyQueue](RINAVI-ReadyQueue)
+- [API Reference](API-Reference)
+- [Service Catalogue & Pack Lifecycle](Service-Catalogue-&-Pack-Lifecycle)
+- [Security & Privacy](Security-&-Privacy)
+- [Deployment & Operations](Deployment-&-Operations)
+- [Testing & Quality Assurance](Testing-&-Quality-Assurance)
 
 ### Development
 
 - [Developer Guide](Developer-Guide)
-- [Technology Stack](Technology-Stack)
 - [Glossary](Glossary)
-- [FAQ](FAQ)
+- [FAQ](Frequently-Asked-Questions-(FAQs))

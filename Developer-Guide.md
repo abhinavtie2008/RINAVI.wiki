@@ -200,6 +200,8 @@ Then open:
 
 http://localhost:8000/
 
+The backend development server also uses port 8000, so stop it first or choose another port for the static demonstration.
+
 The static demonstration is a separate browser-only implementation of the citizen workflow. It has no backend, and information entered into it stays in the browser's local storage.
 
 Use synthetic data only. The static demonstration is not the production application; the actual web application lives in `apps/web/`.

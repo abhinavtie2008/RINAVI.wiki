@@ -1,18 +1,4 @@
-<html>
-<body>
-<!--StartFragment--><h1><span>RINAVI Portal</span></h1><h3><span>Understand. Prepare. Navigate. Manage.</span></h3><p><strong><span>RINAVI</span></strong><span> is an independent, assist-only citizen-services platform being developed to simplify the way people understand, organise and prepare for government-service applications.</span></p><p><span>Navigating government services can be confusing. Citizens often have to figure out which service applies to them, understand eligibility and documentation requirements, organise supporting documents, and manually transfer information into application forms.</span></p><p><span>RINAVI aims to bring these preparation activities together in one accessible, structured and citizen-controlled experience.</span></p><blockquote><p><strong><span>Our principle:</span></strong><span> Make government-service preparation easier without taking control away from the citizen.</span></p></blockquote><div><hr></div><h2><span>What is RINAVI?</span></h2><p><span>RINAVI is being designed as a citizen-side assistance layer that helps people move through the administrative preparation process.</span></p><p><span>The long-term vision is to help citizens:</span></p><ul><li><p><strong><span>Understand</span></strong><span> — Discover relevant services and understand their requirements.</span></p></li><li><p><strong><span>Prepare</span></strong><span> — Organise documents, review extracted information and prepare application data.</span></p></li><li><p><strong><span>Navigate</span></strong><span> — Understand application workflows and receive step-by-step guidance.</span></p></li><li><p><strong><span>Manage</span></strong><span> — Organise prepared applications, records, acknowledgements and follow-up tasks.</span></p></li></ul><p><span>RINAVI is intended to complement existing public-service infrastructure, not replace government departments or official portals.</span></p><h2><span>Current Development Status</span></h2><p><span>RINAVI is under active development. Its first version focuses on a narrow, assist-only workflow.</span></p><p><strong><span>V1 currently focuses on:</span></strong></p><ul><li><p><span>A Delhi e-District Income Certificate preparation workflow.</span></p></li><li><p><span>Citizen profiles and reusable, user-confirmed information.</span></p></li><li><p><span>Document upload, deterministic extraction and document classification.</span></p></li><li><p><span>Document checklists and missing-information identification.</span></p></li><li><p><span>Application draft preparation and validation.</span></p></li><li><p><span>Copy-ready application preparation packets.</span></p></li><li><p><span>Application case organisation and audit history.</span></p></li><li><p><span>Consent, access control and privacy-oriented safeguards.</span></p></li></ul><p><span>The V1 implementation is substantially complete within its original scope. Remaining work focuses on quality assurance, accessibility verification, operational readiness and required independent review.</span></p><p><strong><span>Important:</span></strong><span> Current implementation status does not mean that a wider or real-data pilot has been authorised.</span></p><h2><span>Product Ecosystem</span></h2><p><span>RINAVI is planned as a collection of connected capabilities rather than a single application.</span></p><p><span>The following modules represent the broader product vision. Future modules are planned concepts and should not be interpreted as currently implemented features.</span></p>
-Module | Purpose | Status
--- | -- | --
-RINAVI Portal | Core citizen-services preparation platform | V1 implemented; hardening ongoing
-Intelligence Engine | Shared service knowledge, document intelligence and workflow reasoning | Planned
-RINAVI Companion | Browser-based guidance and user-approved assistance on supported portals | Planned
-RINAVI Resolve | Help with application errors, document rejections and interrupted workflows | Planned
-RINAVI Professional | Case-management workspace for institutions and service professionals | Planned
-RINAVI ReadyQueue | Appointment readiness and authorised availability-coordination ecosystem | Planned
-
-<p><span>For broader product information, architecture explanations and contributor guidance, explore the pages in this Wiki.</span></p><div><hr></div><h3><span>Building a simpler way to navigate public services.</span></h3><p><strong><span>RINAVI Portal</span></strong><br><em><span>An independent initiative focused on making citizen-service preparation more accessible, understandable and organised.</span></em></p><!--EndFragment-->
-</body>
-</html># RINAVI Portal
+# RINAVI Portal
 
 ### Understand. Prepare. Navigate. Manage.
 
@@ -72,15 +58,15 @@ The following modules represent the broader product vision. Future modules are p
 | RINAVI Professional | Case-management workspace for institutions and service professionals | Planned |
 | RINAVI ReadyQueue | Appointment readiness and authorised availability-coordination ecosystem | Planned |
 
-Explore the individual module pages:
+The future modules are described on the [[Product Modules]] page and in the [[Project Roadmap]]; they have no pages of their own yet.
 
-- [[Product Overview]]
-- [[Product Modules]]
-- [[RINAVI Intelligence Engine]]
-- [[RINAVI Companion]]
-- [[RINAVI Resolve]]
-- [[RINAVI Professional]]
-- [[RINAVI ReadyQueue]]
+Explore the wiki:
+
+- [[Product Modules]] — the current portal and the planned ecosystem.
+- [[System Architecture]] and [[Developer Guide]] — how it is built and how to contribute.
+- [[User Guide]] and [[Supported Services]] — what citizens can do today.
+- [[Security & Privacy]], [[Deployment & Operations]] and [[Testing & Quality Assurance]].
+- [[API Reference]], [[Service Catalogue & Pack Lifecycle]], [[Project Roadmap]], [[Glossary]] and [[Frequently Asked Questions (FAQs)]].
 
 ## Technology and Architecture
 

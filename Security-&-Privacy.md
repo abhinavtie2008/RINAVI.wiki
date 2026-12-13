@@ -59,6 +59,11 @@ The application currently recognizes four consent purposes:
 
 Citizens can withdraw an active permission.
 
+Two behaviours follow from this model:
+
+- **Profile pre-fill:** New and refreshed application drafts take values from the profile only while `profile.storage` consent is active. Withdrawing it stops future pre-fill but does not erase values already in drafts.
+- **Extracted fields:** A document's extracted fields are listed only while the document's status is `processed`. If a later retry fails, older values stay stored but are not offered until processing succeeds.
+
 Withdrawal prevents new operations that require that permission. However, withdrawing consent does not automatically delete information already stored. Citizens retain separate deletion controls.
 
 ## 4. Document and Information Protection
@@ -81,6 +86,8 @@ An identified Aadhaar-number field is stored as the literal marker `[REDACTED]` 
 
 The original uploaded document bytes can still contain the number until the document is deleted. This is one reason real-document processing requires additional security and privacy approval.
 
+Database rows stored before this protection was added may still hold an Aadhaar-shaped number. A read-only scanner (`scripts/scan_restricted_values.py`) counts such values per table and column without printing them. It is meant to be run before any pilot, anything it flags needs a separate owner decision, and it can flag other twelve-digit numbers (false positives are expected). It does not read the stored document files, audit records, logs, backups or exports. Its execution against a pilot database is not yet recorded.
+
 ### 4.3 Storage Encryption
 
 Document blobs support AES-GCM encryption when a storage encryption key is configured.
@@ -96,6 +103,12 @@ The production-posture pilot configuration requires a key file, but that configu
 
 RINAVI does not claim that every development or demonstration environment has complete encryption-at-rest protection.
 
+### 4.4 PDF Parsing Limits
+
+PDF text extraction runs in a separate child process with a scrubbed environment and a capped output size. The process is stopped hard after 30 seconds (a 20-second soft limit checked between pages, plus a 10-second grace period). It also has a memory limit (1,024 MB by default), a CPU limit, and a cap on concurrent parses (2 by default); the limits are configurable.
+
+Parsing still happens while the upload request is open. There is no background job queue.
+
 ## 5. Authentication and Access Control
 
 RINAVI supports WebAuthn passkeys for authentication.
@@ -106,7 +119,7 @@ Its authentication design includes:
 - Session-based access.
 - Session revocation on sign-out.
 - Ownership checks that restrict users to their own application records.
-- Short-lived, single-use invitations for the planned controlled-pilot sign-in mode.
+- Short-lived, single-use invitations for the controlled-pilot sign-in mode. The mode is built; verification of the participant flow on the actual pilot machine is still pending.
 
 The server stores passkey public-key information rather than users' private passkey credentials.
 
@@ -204,6 +217,8 @@ Areas requiring continued attention include:
 - Database encryption and stronger protection of stored data.
 - Encryption-key custody and backup verification.
 - Retention automation and audit-retention decisions.
+- Running the restricted-values scan and deciding what to do with anything it flags.
+- Moving PDF parsing out of the upload request into a background queue.
 - Deployment and infrastructure security.
 - Operational verification of backup, restoration, and session wiping.
 - Security reviews before introducing new data processors or integrations.

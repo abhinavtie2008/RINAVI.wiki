@@ -56,7 +56,7 @@ Continue strengthening the existing safeguards:
 
 - Purpose-specific consent enforcement.
 - Reliable deletion and data-erasure behaviour.
-- Document-processing isolation and resource limits.
+- Document-processing isolation: PDF parsing already runs in a separate child process with a hard timeout and memory, CPU and concurrency limits. Moving parsing out of the upload request into a background queue remains future work.
 - Secure authentication and session management.
 - Backup and restoration verification.
 - Restricted-value scanning before any applicable pilot.

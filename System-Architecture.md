@@ -34,7 +34,6 @@ flowchart TD
     D --> L["Database"]
     E --> L
     F --> L
-    G --> L
     H --> L
     I --> L
     J --> L
@@ -127,6 +126,8 @@ The current pipeline does not rely on an LLM or an external AI inference service
 
 **Current limitations:**
 - PDF and TXT are the supported processing formats.
+- PDFs are parsed in a separate, resource-limited child process with a hard timeout; parsing still happens during the upload request.
+- A document's extracted fields are listed only while it has the `processed` status.
 - Image uploads are accepted but remain in `needs_attention` because OCR is not configured.
 - Extracted information is not automatically treated as verified citizen information.
 
